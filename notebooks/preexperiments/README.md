@@ -38,7 +38,7 @@ La exploración y las comprobaciones posteriores se encuentran en:
 
 - `../enviroment_validation/03_validacion_dataset.ipynb`: contraste de la muestra con el reporte técnico, revisión de rangos y faltantes y comprobación de una selección preliminar de 39 variables.
 - `../Iteration1/01_preprocesamiento_pasos_dataset.ipynb`: carga, limpieza y transformación por etapas, con una salida de selección de 40 variables fuente.
-- `../pruebas_adicionales/02_ficha_metodologica_28_variables.ipynb`: descripción de las características y correspondencia entre las 40 variables fuente y las 28 características finales.
-- `../pruebas_adicionales/03_descripcion_y_calidad_muestra.ipynb`: descripción de la muestra, distribuciones y examen de faltantes e inaplicabilidad.
+- `../aditional_validation/dataset_characterization/01_feature_characterization.ipynb`: caracterización de las variables y correspondencia entre las 40 variables fuente y las 28 características finales.
+- `../aditional_validation/dataset_characterization/02_sample_description_and_quality.ipynb`: descripción de la muestra, distribuciones y examen de faltantes e inaplicabilidad.
 
 Las configuraciones, selecciones y métricas de los preexperimentos corresponden a esa etapa preliminar. Las configuraciones de referencia del prototipo se documentan en las iteraciones posteriores.
