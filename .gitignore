@@ -74,6 +74,10 @@ htmlcov/
 *.db
 .pytest_cache/
 .mypy_cache/
+node_modules/
+output/playwright/
+tests/playwright/test-results/
+tests/playwright/playwright-report/
 
 # Compiled extension modules
 *.so

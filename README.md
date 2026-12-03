@@ -130,6 +130,15 @@ de validación manual.
 
 ## Batería canónica de Iteración 5
 
+### Pruebas automatizadas de navegador
+
+Los casos PW01–PW05 pueden ejecutarse con `python tests/run_playwright.py`.
+Usan Playwright Test sobre copias aisladas del prototipo y requieren el dataset
+LAPOP disponible localmente. La instalación, los comandos y el alcance de cada
+caso están en [tests/playwright/README.md](tests/playwright/README.md).
+
+### Ejecución canónica desde la interfaz
+
 En la página **Ejecución**, selecciona los tres algoritmos y usa la fuente
 **Canónica** en todos: WKMedoids, W-Hierarchical Clustering y W-DBSCAN. Al
 ejecutarlos como conjunto, la aplicación conserva los runs individuales y

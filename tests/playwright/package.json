@@ -1,0 +1,13 @@
+{
+  "name": "electocluster-browser-checks",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PW01-PW05 sobre copias aisladas de ElectoCluster",
+  "scripts": {
+    "test": "playwright test",
+    "list": "playwright test --list"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
