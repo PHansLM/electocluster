@@ -213,7 +213,7 @@ async function navigatePending(page, section) {
 }
 
 test('PW05 - descarga CSV y contraste independiente de sus valores', async ({ page, app }, info) => {
-  await openStoredRun(page, app);
+  const seed = await openStoredRun(page, app);
   const received = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Descargar valores CSV', exact: false }).click();
   const download = await received;
@@ -223,4 +223,21 @@ test('PW05 - descarga CSV y contraste independiente de sus valores', async ({ pa
   await app.verify('export', target);
   await evidence(page, app, 'PW05_exportacion', info);
   await info.attach('verificacion_csv', { path: path.join(app.directory, 'verified_export.json'), contentType: 'application/json' });
+  const assignmentsPath = path.join(app.path, 'results', 'assignments', `${seed.run_id}.csv`);
+  const assignmentsEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Descargar asignaciones CSV', exact: false }).click();
+  const assignmentsDownload = await assignmentsEvent;
+  expect(await assignmentsDownload.failure()).toBeNull();
+  expect(assignmentsDownload.suggestedFilename()).toBe(`${seed.run_id}_asignaciones.csv`);
+  const assignmentsTarget = path.join(app.directory, assignmentsDownload.suggestedFilename());
+  await assignmentsDownload.saveAs(assignmentsTarget);
+  expect(fs.readFileSync(assignmentsTarget)).toEqual(fs.readFileSync(assignmentsPath));
+  await info.attach('asignaciones_csv', { path: assignmentsTarget, contentType: 'text/csv' });
+
+  fs.unlinkSync(assignmentsPath);
+  await page.reload();
+  await expect(page.getByText('No se encuentra el archivo de asignaciones de esta ejecución.')).toBeVisible();
+  await expect(page.getByTestId('stException')).toHaveCount(0);
+  expect(fs.existsSync(assignmentsPath)).toBe(false);
+  await evidence(page, app, 'PW05_asignaciones_ausentes', info);
 });

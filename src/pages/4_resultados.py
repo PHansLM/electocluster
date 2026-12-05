@@ -773,7 +773,12 @@ selected_run_id = st.selectbox(
 )
 
 run = rm.load_run(selected_run_id)
-labels = rm.load_assignments(selected_run_id)
+try:
+    labels = rm.load_assignments(selected_run_id)
+    assignments_csv = (rm.results_path / "assignments" / f"{selected_run_id}.csv").read_bytes()
+except FileNotFoundError:
+    st.warning("No se encuentra el archivo de asignaciones de esta ejecución.")
+    st.stop()
 try:
     df = load_processed_dataset()
 except (ValueError, OSError) as exc:
@@ -1018,6 +1023,15 @@ with tab_dist:
         mime="application/zip",
         icon=":material/download:",
         help="Incluye la proyección, la distribución y, si aplica, el perfil por cluster.",
+        on_click="ignore",
+        width="stretch",
+    )
+    figure_export_col.download_button(
+        "Descargar asignaciones CSV",
+        data=assignments_csv,
+        file_name=f"{selected_run_id}_asignaciones.csv",
+        mime="text/csv",
+        icon=":material/download:",
         on_click="ignore",
         width="stretch",
     )
